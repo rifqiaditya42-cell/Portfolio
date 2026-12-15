@@ -16,7 +16,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--ground);
@@ -58,9 +59,17 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 .btn-lg { padding: 16px 26px; font-size: 17px; }
 
 /* Hero */
-.hero { position: relative; isolation: isolate; background: var(--ground); min-height: 760px; padding: 72px 0 40px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; }
-.hero-portrait { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 620px; width: auto; z-index: 0; }
-.hero h1 { position: relative; z-index: 1; margin-top: 0; font-size: clamp(44px, 8.6vw, 132px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 600; color: var(--ground); mix-blend-mode: difference; }
+/* Hero + marquee fill exactly one viewport. The portrait is sized so the second
+   headline line always crosses the top of the hair (about 17% down the image). */
+.hero {
+  --marquee-h: 136px; --hero-pad: 40px; --fs: clamp(44px, 8.6vw, 132px);
+  --hero-h: clamp(560px, calc(100svh - var(--header-h) - var(--marquee-h)), 820px);
+  --ph: min(620px, calc((var(--hero-h) - var(--hero-pad) - 1.84 * var(--fs) + 64px) / 0.83));
+  position: relative; isolation: isolate; background: var(--ground); height: var(--hero-h); padding: var(--hero-pad) 0 32px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden;
+}
+.hero-portrait-wrap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; z-index: 0; pointer-events: none; }
+.hero-portrait { height: var(--ph); width: auto; }
+.hero h1 { position: relative; z-index: 1; margin-top: 0; font-size: var(--fs); line-height: 0.92; letter-spacing: -0.055em; font-weight: 600; color: var(--ground); mix-blend-mode: difference; }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .hero h1 .line > span { display: block; }
 .hero-foot { position: relative; z-index: 1; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 27px; text-align: left; }
@@ -68,7 +77,8 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 .hero-foot a { font-weight: 500; border-bottom: 1px solid var(--ink); padding: 6px 0; background: var(--ground); }
 
 /* Logo marquee */
-.marquee { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 32px 0; overflow: hidden; }
+/* Full bleed: breaks out of the page gutter to the window edges. */
+.marquee { margin: 0 calc(50% - 50vw); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 32px 0; overflow: hidden; }
 .marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 .marquee-set { display: flex; align-items: center; gap: 72px; padding-right: 72px; list-style: none; margin: 0; padding-left: 0; }
@@ -216,9 +226,10 @@ a.work-media:hover img { transform: scale(1.02); }
 @media (max-width: 1023px) {
   .nav-links { display: none; }
   /* Portrait joins the flow under the headline; the last line still overlaps the top of the head. */
-  .hero { min-height: 0; padding: 56px 0 0; justify-content: flex-start; }
-  .hero h1 { order: 1; margin-top: 24px; }
-  .hero-portrait { order: 2; position: relative; left: auto; bottom: auto; transform: none; height: 540px; margin-top: -120px; }
+  .hero { height: auto; padding: 40px 0 0; justify-content: flex-start; }
+  .hero h1 { order: 1; margin-top: 16px; }
+  .hero-portrait-wrap { order: 2; position: relative; margin-top: -120px; }
+  .hero-portrait { height: 520px; }
   .hero-foot { order: 3; gap: 16px; padding: 24px 0 32px; }
   .works-grid { display: block; }
   .works-index { display: none; }
@@ -231,9 +242,10 @@ a.work-media:hover img { transform: scale(1.02); }
 @media (max-width: 640px) {
   :root { --pad: 20px; --header-h: 64px; }
   .header nav { padding: 14px var(--pad); }
-  .hero { padding-top: 40px; }
-  .hero h1 { font-size: clamp(40px, 12vw, 60px); }
-  .hero-portrait { height: 400px; margin-top: -96px; }
+  .hero { padding-top: 24px; --fs: clamp(40px, 12vw, 60px); }
+  .hero-portrait-wrap { margin-top: -80px; }
+  .hero-portrait { height: 330px; }
+  .hero-foot { padding: 20px 0 24px; }
   .marquee { padding: 24px 0; }
   .marquee-set { gap: 48px; padding-right: 48px; }
   .marquee-set img { transform: scale(0.8); }

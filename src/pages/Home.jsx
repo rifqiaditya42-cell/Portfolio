@@ -12,13 +12,21 @@ function Hero() {
       tl.from('.hero-portrait', { yPercent: 18, autoAlpha: 0, duration: 1.6 }, 0)
         .from('.hero h1 .line > span', { yPercent: 105, duration: 1.2, stagger: 0.12 }, 0.15)
         .from('.hero-foot > *', { y: 16, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 0.6);
+      // Parallax: the portrait drifts down as the hero scrolls away, so it feels slower than the page.
+      gsap.to('.hero-portrait-wrap', {
+        y: () => ref.current.offsetHeight * 0.35,
+        ease: 'none',
+        scrollTrigger: { trigger: ref.current, start: 0, end: 'bottom top', scrub: true, invalidateOnRefresh: true },
+      });
     }, ref);
     return () => ctx.revert();
   }, []);
 
   return (
     <section className="hero" ref={ref} aria-labelledby="hero-title">
-      <img className="hero-portrait" src="/img/people/portrait.webp" alt="Portrait of Rifqi Aditya" width="1024" height="1003" fetchpriority="high" />
+      <div className="hero-portrait-wrap">
+        <img className="hero-portrait" src="/img/people/portrait.webp" alt="Portrait of Rifqi Aditya" width="1024" height="1003" fetchpriority="high" />
+      </div>
       <h1 id="hero-title">
         <span className="line"><span>6 years of turning</span></span>
         <span className="line"><span>complex into clear.</span></span>
