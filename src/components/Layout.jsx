@@ -47,7 +47,6 @@ function Footer() {
           </div>
         </div>
       </div>
-      <p className="footer-name" aria-hidden="true">Rifqi Aditya</p>
       <div className="footer-bottom">
         <span>© 2026 Rifqi Aditya</span>
         <span>Designed by Rifqi, built with Claude Code</span>
