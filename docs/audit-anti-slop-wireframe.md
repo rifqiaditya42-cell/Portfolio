@@ -53,3 +53,22 @@ Usulan ide yang benar-benar milikmu, berangkat dari kekuatan yang disebut Hafizh
 
 - Pengecekan di browser sungguhan (axe-core, zoom 200%, keyboard, lebar 375 px). Wireframe ini belum jadi kode.
 - Kontras logo setelah dibuat abu-abu.
+
+## Status perbaikan (15 Des 2026)
+
+Sudah diperbaiki di wireframe: #1, #2, #3, #4, #5, #6, #7, #9, #10, #11, #12, #13, #14, #15, #16.
+
+- #3: hero tinggal satu tombol. "Open to work" dipindah ke nav.
+- #4: marquee diganti dua baris logo statis, "Worked at" dan "Clients".
+- #5: satu testimoni besar, tanpa carousel.
+- #7: gerak dipangkas jadi tiga momen (headline hero, scrub before → after di Selected work, latar hitam di Kind words).
+- #9: font diganti ke Geist + Geist Mono.
+- #12: headline baru "Six years making complicated products usable."
+- #13, #14: baris angka dan penggaris tahun dihapus.
+- #15: satu studi kasus utama + daftar.
+- #16: skip link, focus-visible, dan `<footer>` ditambahkan.
+
+Masih terbuka:
+- #8: izin logo klien dari GERMS.
+- #17: dijaga terus saat menulis copy (pakai "I", bukan "we").
+- Placeholder `[ ]` (judul proyek, tahun, kota) menunggu data asli.

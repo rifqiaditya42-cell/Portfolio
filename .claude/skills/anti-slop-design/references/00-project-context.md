@@ -30,13 +30,13 @@ Open a project (case study), then contact him (email or WhatsApp).
 
 **Typefaces**
 
-- Display: Inter Tight 600, tight tracking (-0.05em) at display sizes. Chosen for a dense, confident grotesk close to the shortscut.com reference while staying free (Google Fonts).
-- Body: Inter Tight 400/500.
+- Display: Geist 600, tight tracking (-0.05em) at display sizes. Chosen over Inter (his old site's default) for a dense, confident grotesk that pairs natively with Geist Mono; free on Google Fonts.
+- Body: Geist 400/500.
 - Mono: Geist Mono, for small uppercase labels, counts like (05), clock and metadata only.
 
 **Color**
 
-- Ground: warm white #FEFCF6. Surface: #EAE9E5. Ink: #141414. Muted text: #6E6C66 (passes 4.5:1 on ground).
+- Ground: warm white #FEFCF6. Surface: #EAE9E5. Ink: #141414. Muted text: #6E6C66 (5.1:1, any size). Muted large text: #8A8780 (3.5:1, 24px+ only). Never #B5B3AD for text on the light ground.
 - Accent: #D9214A, carried over from his current site. Means "action / you are here" only: primary CTA, active project marker. Never decorative.
 - Banned: purple/indigo gradients, neon glows, more than one accent.
 
