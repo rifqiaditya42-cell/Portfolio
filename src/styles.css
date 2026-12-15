@@ -59,8 +59,8 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 
 /* Hero */
 .hero { position: relative; isolation: isolate; background: var(--ground); min-height: 760px; padding: 72px 0 40px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; }
-.hero-portrait { position: absolute; left: 50%; bottom: -96px; transform: translateX(-50%); height: 620px; width: auto; z-index: 0; }
-.hero h1 { position: relative; z-index: 1; margin-top: 97px; font-size: clamp(44px, 8.6vw, 132px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 600; color: var(--ground); mix-blend-mode: difference; }
+.hero-portrait { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 620px; width: auto; z-index: 0; }
+.hero h1 { position: relative; z-index: 1; margin-top: 0; font-size: clamp(44px, 8.6vw, 132px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 600; color: var(--ground); mix-blend-mode: difference; }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .hero h1 .line > span { display: block; }
 .hero-foot { position: relative; z-index: 1; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 27px; text-align: left; }
