@@ -32,7 +32,14 @@ Open a project (case study), then contact him (email or WhatsApp).
 
 - Display: Geist 600, tight tracking (-0.05em) at display sizes. Chosen over Inter (his old site's default) for a dense, confident grotesk that pairs natively with Geist Mono; free on Google Fonts.
 - Body: Geist 400/500.
-- Mono: Geist Mono, for small uppercase labels, counts like (05), clock and metadata only.
+- Mono: Geist Mono, for numerals only: project index 01–05 and counts like (05).
+
+**Banned label patterns (the owner flagged these as slop)**
+
+- ALL-CAPS mono labels ("WORKED AT", "RIFQI ADITYA").
+- Middle-dot dividers between fragments ("UI/UX DESIGNER · JAKARTA", "[TYPE] · [YEAR]"). Use a comma or a second line.
+- Labels inside outlined pills, and pill "eyebrows" above headings. A heading that needs an eyebrow is the wrong heading.
+- Labels are sentence case, Geist 15px, #6E6C66, no border.
 
 **Color**
 
